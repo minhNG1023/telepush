@@ -29,9 +29,9 @@ const (
 )
 
 const (
-	CmdPatternStart  = `/start`
-	CmdPatternRevoke = `/revoke\s?(\d*)$`
-	CmdPatternHelp   = `/help`
+	CmdPatternStart  = `^/start(?:@\w+)?(?:\s|$)`
+	CmdPatternRevoke = `^/revoke(?:@\w+)?\s?(\d*)$`
+	CmdPatternHelp   = `^/help(?:@\w+)?(?:\s|$)`
 )
 
 var (
@@ -44,7 +44,6 @@ var (
 var Version string
 
 const (
-	MessageDefaultResponse    = "Please use the _/start_ command to fetch a new token.\n\nFurther information at https://github.com/muety/telepush."
 	MessageTokenResponse      = "Successfully created new token: `%s`."
 	MessageRevokeList         = "Currently active tokens:\n\n%s\n\nSend `/revoke <number>` to revoke a certain token."
 	MessageRevokeListEmpty    = "No active tokens. Send `/start` to generate new one."

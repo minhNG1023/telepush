@@ -162,7 +162,7 @@ func SendDocument(document *model.TelegramOutDocument) error {
 }
 
 func processUpdate(update model.TelegramUpdate) {
-	text := config.MessageDefaultResponse                 // out text
+	var text string                                       // out text
 	messageText := strings.TrimSpace(update.Message.Text) // in text
 	chatId := update.Message.Chat.Id
 
@@ -218,7 +218,9 @@ func processUpdate(update model.TelegramUpdate) {
 		// print help message
 		text = fmt.Sprintf(config.MessageHelpResponse, chatId, botConfig.Version)
 	} else {
+		// stay silent for anything that is not a known command
 		log.Printf("got unknown command: '%s' from chat '%d'\n", update.Message.Text, chatId)
+		return
 	}
 
 	if err := SendMessage(&model.TelegramOutMessage{
